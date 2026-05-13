@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chuyển Tiền - Rikkei Bank</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; padding: 50px; }
+        .container { background: white; padding: 30px; border-radius: 8px; max-width: 400px; margin: auto; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #333; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        .checkbox-group { margin: 10px 0; }
+        button { width: 100%; padding: 10px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        button:hover { background-color: #218838; }
+        .alert { padding: 10px; margin-top: 15px; border-radius: 4px; text-align: center; }
+        .success { background-color: #d4edda; color: #155724; }
+        .error { background-color: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Chuyển Khoản Nội Bộ</h2>
+
+    <div th:if="${message != null}" class="alert" th:classappend="${messageType}" th:text="${message}"></div>
+
+    <form action="/transfer" method="post">
+        <label>ID Tài khoản chuyển (Nguồn):</label>
+        <input type="number" name="fromAccountId" required placeholder="VD: 1">
+
+        <label>ID Tài khoản nhận (Đích):</label>
+        <input type="number" name="toAccountId" required placeholder="VD: 2">
+
+        <label>Số tiền (VNĐ):</label>
+        <input type="number" name="amount" required placeholder="VD: 500000">
+
+        <div class="checkbox-group">
+            <input type="checkbox" id="simulateError" name="simulateError" value="true" style="width: auto;">
+            <label for="simulateError" style="color: red; font-weight: bold;">Cố tình gây lỗi để test Rollback</label>
+        </div>
+
+        <button type="submit">Xác nhận chuyển tiền</button>
+    </form>
+</div>
+
+</body>
+</html>
